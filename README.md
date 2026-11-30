@@ -1,14 +1,18 @@
-# RefCard 03 – Spring Boot Backend + MariaDB
+# RefCard 05 – Spring Boot Backend auf AWS (ECR, ECS, RDS, S3)
 
 REST-API-Backend für die BusinessTrips-Applikation (Mitarbeitende, Business
-Trips, Flüge, Meetings). Teil der CI/CD-Übungssequenz **RefCard 02–05**
-(siehe [`docs/future/RefCard-03-RefCard-05-own-repos.md`](docs/future/RefCard-03-RefCard-05-own-repos.md))
-— dieses Repository ist **RefCard 03**: Spring Boot Backend mit MariaDB.
+Trips, Flüge, Meetings, Bilder-Storage). Teil der CI/CD-Übungssequenz
+**RefCard 02–05** (siehe
+[`docs/future/RefCard-03-RefCard-05-own-repos.md`](docs/future/RefCard-03-RefCard-05-own-repos.md))
+— dieses Repository ist **RefCard 05**: Spring Boot Backend mit RDS-MariaDB,
+S3-Bilder-Storage und ECS-Deployment. CI/CD- und AWS-Details:
+[`docs/CICD-Backend-Dokumentation.md`](docs/CICD-Backend-Dokumentation.md).
 
 ## Tech-Stack
 
 - Java 21, Spring Boot 4.1 (Web, Data JPA)
-- MariaDB (lokal via Docker Compose) / H2 (Default, für Tests und schnellen lokalen Start)
+- MariaDB (lokal via Docker Compose, produktiv auf Amazon RDS) / H2 (Default, für Tests und schnellen lokalen Start)
+- AWS SDK v2 (S3) für Bilder-Storage
 - Maven (Maven Wrapper, kein lokales Maven nötig)
 
 ## Schnellstart
@@ -49,6 +53,7 @@ Basis-Pfad: `/v1`
 | `GET /v1/flights`, `POST /v1/flights`, `GET /v1/flights/{id}`, `PUT /v1/flights/{id}`, `DELETE /v1/flights/{id}`, `DELETE /v1/flights` | Flüge |
 | `GET /v1/meetings`, `POST /v1/meetings`, `GET /v1/meetings/{id}`, `PUT /v1/meetings/{id}`, `DELETE /v1/meetings/{id}`, `DELETE /v1/meetings` | Meetings |
 | `POST /v1/signIn` | Login (Demo-User: `joe` / `1234`) |
+| `POST /v1/images`, `GET /v1/images/{key}`, `DELETE /v1/images/{key}` | Bilder-Storage auf S3 (Upload, presigned-URL-Redirect, Löschen) |
 | `GET /actuator/health` | Health-Check (Spring Boot Actuator) — prüft u. a. die Datenbankverbindung |
 
 ## Projektstruktur
