@@ -1,0 +1,46 @@
+{
+  "family": "biztrips",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::851725257815:role/LabRole",
+  "taskRoleArn": "arn:aws:iam::851725257815:role/LabRole",
+  "containerDefinitions": [
+    {
+      "name": "biztrips",
+      "image": "851725257815.dkr.ecr.us-east-1.amazonaws.com/biztrips:latest",
+      "portMappings": [{ "containerPort": 80, "protocol": "tcp" }],
+      "essential": true,
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://localhost/actuator/health || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      },
+      "environment": [
+        { "name": "SPRING_PROFILES_ACTIVE", "value": "mariadb" },
+        { "name": "SPRING_DATASOURCE_URL", "value": "jdbc:mariadb://biztrips-backend-db.czuya0qm2wp6.us-east-1.rds.amazonaws.com:3306/db_biztrips" },
+        { "name": "SPRING_DATASOURCE_USERNAME", "value": "admin" },
+        { "name": "AWS_REGION", "value": "us-east-1" },
+        { "name": "AWS_S3_BUCKET", "value": "biztrips-images" }
+      ],
+      "secrets": [
+        {
+          "name": "SPRING_DATASOURCE_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:851725257815:secret:biztrips-backend-db-password-UYss5h"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/biztrips",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
