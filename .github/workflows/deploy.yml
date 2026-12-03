@@ -179,6 +179,14 @@ jobs:
           container-name: ${{ env.ECS_CONTAINER_NAME }}
           image: ${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}:sha-${{ github.sha }}
 
+      - name: DB-Passwort aus GitHub Secret injizieren
+        run: |
+          TASK_DEF_FILE="${{ steps.render-task-def.outputs.task-definition }}"
+          jq --arg pw "${{ secrets.DB_PASSWORD }}" \
+            '.containerDefinitions[0].environment += [{"name":"SPRING_DATASOURCE_PASSWORD","value":$pw}]' \
+            "$TASK_DEF_FILE" > "$TASK_DEF_FILE.tmp"
+          mv "$TASK_DEF_FILE.tmp" "$TASK_DEF_FILE"
+
       - name: ECS-Service deployen
         uses: aws-actions/amazon-ecs-deploy-task-definition@v2
         with:

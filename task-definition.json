@@ -24,13 +24,7 @@
         { "name": "SPRING_DATASOURCE_URL", "value": "jdbc:mariadb://biztrips-backend-db.czuya0qm2wp6.us-east-1.rds.amazonaws.com:3306/db_biztrips" },
         { "name": "SPRING_DATASOURCE_USERNAME", "value": "admin" },
         { "name": "AWS_REGION", "value": "us-east-1" },
-        { "name": "AWS_S3_BUCKET", "value": "biztrips-images" }
-      ],
-      "secrets": [
-        {
-          "name": "SPRING_DATASOURCE_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:851725257815:secret:biztrips-backend-db-password-UYss5h"
-        }
+        { "name": "AWS_S3_BUCKET", "value": "biztrips-images-851725257815" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
